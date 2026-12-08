@@ -8,6 +8,7 @@
   <Project Path="ExceptionHandling/ExceptionHandling.vcxproj" Id="758179c0-fa23-458a-adbc-4e1421c90038" />
   <Project Path="FILE_IO/FILE_IO.vcxproj" Id="0f6bd0f9-b24b-40a8-af16-887b0de0884b" />
   <Project Path="FunctionWrapper/FunctionWrapper.vcxproj" Id="bfd67eda-cc7e-4367-bcec-7f75878a9cf9" />
+  <Project Path="HighLevelConcurrency_TaskBased/HighLevelConcurrency_TaskBased.vcxproj" Id="956e461d-c4d5-496c-acf0-5f48eadcd8fc" />
   <Project Path="Lambda/Lambda.vcxproj" Id="c2b42839-7424-47e6-a1f2-92e755ad8bfc" />
   <Project Path="LowLevelConcurrency/LowLevelConcurrency.vcxproj" Id="fe218fcb-c139-42a7-98f2-335d0d355f46" />
   <Project Path="MemoryManagement/MemoryManagement.vcxproj" Id="ee278416-8e1b-4b51-be2c-6e522daa4771" />
