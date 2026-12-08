@@ -4,6 +4,7 @@
     <Platform Name="x86" />
   </Configurations>
   <Project Path="../FirstProject/FirstProject.vcxproj" Id="289f16a9-b7b1-4832-aee4-2534a48aebb9" />
+  <Project Path="Coroutine/Coroutine.vcxproj" Id="17536856-87d1-4e79-a40e-51c74245a5fd" />
   <Project Path="CppUtils/CppUtils.vcxproj" Id="00bd5ae5-5536-4103-adbf-f8a292c2dbbc" />
   <Project Path="ExceptionHandling/ExceptionHandling.vcxproj" Id="758179c0-fa23-458a-adbc-4e1421c90038" />
   <Project Path="FILE_IO/FILE_IO.vcxproj" Id="0f6bd0f9-b24b-40a8-af16-887b0de0884b" />
