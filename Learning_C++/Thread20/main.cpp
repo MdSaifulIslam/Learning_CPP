@@ -5,6 +5,7 @@
 #include <vector>
 #include <latch>
 #include <barrier>
+#include <semaphore>
 
 using namespace std;
 
@@ -30,13 +31,16 @@ void DoTask(int duration, string name) {
 
 constexpr int PHASE = 2;
 
-void Worker(int duration, string name, barrier<void (*)() noexcept>& bar) {
-	for (int i = 1; i <= PHASE; i++) {
-		cout << format("[{} started init ...]", name) << endl;
+counting_semaphore sem{ 1 };
+void Worker(int duration, string name/*, barrier<void (*)() noexcept>& bar*/) {
+	//for (int i = 1; i <= PHASE; i++) {
+	    sem.acquire();
+		cout << format("\n[{} started init ...]\n", name) << endl;
 		DoTask(duration, name);
-		cout << format("[{} finished init !!!]", name) << endl;
-		bar.arrive_and_wait();
-	}
+		cout << format("\n[{} finished init !!!]\n", name) << endl;
+		sem.release();
+	//	bar.arrive_and_wait();
+	//}
 	//lt.wait();
 	//DoTask(25, format("-{}- ", name));
 	cout << format("\n == {} finished its task == \n", name);
@@ -50,11 +54,16 @@ void OnPhaseCompleted() noexcept {
 int main() {
 
 	vector<jthread> threads{};
-	barrier bar{ 4, OnPhaseCompleted };
-	threads.emplace_back(Worker, 2, "A", ref(bar));
-	threads.emplace_back(Worker, 7, "B", ref(bar));
-	threads.emplace_back(Worker, 3, "C", ref(bar));
-	threads.emplace_back(Worker, 4, "D", ref(bar));
+	threads.emplace_back(Worker, 2, "A");
+	threads.emplace_back(Worker, 7, "B");
+	threads.emplace_back(Worker, 3, "C");
+	threads.emplace_back(Worker, 4, "D");
+
+	//barrier bar{ 4, OnPhaseCompleted };
+	//threads.emplace_back(Worker, 2, "A", ref(bar));
+	//threads.emplace_back(Worker, 7, "B", ref(bar));
+	//threads.emplace_back(Worker, 3, "C", ref(bar));
+	//threads.emplace_back(Worker, 4, "D", ref(bar));
 
 	//time(s)   0    2  3  4      7    9 10 11     14   16 17 18     21
 	//	├────┼──┼──┼──────┼────┼──┼──┼──────┼────┼──┼──┼──────┤
