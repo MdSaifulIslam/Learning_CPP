@@ -19,4 +19,5 @@
   <Project Path="Ranges/Ranges.vcxproj" Id="74b11201-e868-431f-bb28-81a16558c793" />
   <Project Path="StadardTemplateLibrary/StadardTemplateLibrary.vcxproj" Id="1d8c2849-d86a-4561-a7b4-24dea6322f70" />
   <Project Path="Temlates/Temlates.vcxproj" Id="fb96e167-d99f-4e23-a1c6-3678e12f934c" />
+  <Project Path="Thread20/Thread20.vcxproj" Id="52fe3c21-b7a4-4c87-9775-a18a57c19c52" />
 </Solution>
