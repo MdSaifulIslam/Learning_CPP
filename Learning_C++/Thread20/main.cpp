@@ -4,15 +4,9 @@
 #include <format>
 #include <vector>
 #include <latch>
+#include <barrier>
 
 using namespace std;
-
-void DoTask(int duration, string name) {
-	for (int i = 0; i < duration; i++) {
-		cout << name << " ";
-		this_thread::sleep_for(chrono::seconds(1));
-	}
-}
 
 void Task(stop_token st) { 
 	//DoTask(5, "Work"); 
@@ -27,23 +21,53 @@ void Task(stop_token st) {
 	}
 };
 
-void Worker(int duration, string name, latch &lt) {
-	cout << format("[{} started init ...]", name) << endl;
-	DoTask(duration, name);
-	cout << format("[{} finished init !!!]", name) << endl;
+void DoTask(int duration, string name) {
+	for (int i = 0; i < duration; i++) {
+		cout << "--" << name << "--";
+		this_thread::sleep_for(chrono::seconds(1));
+	}
+}
+
+constexpr int PHASE = 2;
+
+void Worker(int duration, string name, barrier<void (*)() noexcept>& bar) {
+	for (int i = 1; i <= PHASE; i++) {
+		cout << format("[{} started init ...]", name) << endl;
+		DoTask(duration, name);
+		cout << format("[{} finished init !!!]", name) << endl;
+		bar.arrive_and_wait();
+	}
 	//lt.wait();
-	lt.arrive_and_wait();
-	DoTask(25, format("-{}- ", name));
+	//DoTask(25, format("-{}- ", name));
+	cout << format("\n == {} finished its task == \n", name);
+}
+
+void OnPhaseCompleted() noexcept {
+	static int phase = 1;
+	cout << format("\n === Phase {} finished === \n", phase++);
 }
 
 int main() {
 
 	vector<jthread> threads{};
-	latch lt{ 4 };
-	threads.emplace_back(Worker, 2, "A", ref(lt));
-	threads.emplace_back(Worker, 7, "B", ref(lt));
-	threads.emplace_back(Worker, 3, "C", ref(lt));
-	threads.emplace_back(Worker, 4, "D", ref(lt));
+	barrier bar{ 4, OnPhaseCompleted };
+	threads.emplace_back(Worker, 2, "A", ref(bar));
+	threads.emplace_back(Worker, 7, "B", ref(bar));
+	threads.emplace_back(Worker, 3, "C", ref(bar));
+	threads.emplace_back(Worker, 4, "D", ref(bar));
+
+	//time(s)   0    2  3  4      7    9 10 11     14   16 17 18     21
+	//	├────┼──┼──┼──────┼────┼──┼──┼──────┼────┼──┼──┼──────┤
+	//	A(2 s)   ████░░░░░░░░░░░░░░│████░░░░░░░░░░░░│████░░░░░░░░░░░░│ done
+	//	B(7 s)   ██████████████████│████████████████│████████████████│ done
+	//	C(3 s)   ██████░░░░░░░░░░░░│██████░░░░░░░░░░│██████░░░░░░░░░░│ done
+	//	D(4 s)   ████████░░░░░░░░░░│████████░░░░░░░░│████████░░░░░░░░│ done
+
+	for (auto& t : threads) {
+		t.join();
+	}
+
+	cout << "============ALL FINISHED============" << endl;
 
 	//cout << "Press enter to signal ." << endl;
 	//cin.get();
