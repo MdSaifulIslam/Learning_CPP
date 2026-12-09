@@ -13,6 +13,7 @@
   <Project Path="Lambda/Lambda.vcxproj" Id="c2b42839-7424-47e6-a1f2-92e755ad8bfc" />
   <Project Path="LowLevelConcurrency/LowLevelConcurrency.vcxproj" Id="fe218fcb-c139-42a7-98f2-335d0d355f46" />
   <Project Path="MemoryManagement/MemoryManagement.vcxproj" Id="ee278416-8e1b-4b51-be2c-6e522daa4771" />
+  <Project Path="Module'/Module'.vcxproj" Id="e7d3d284-bef9-4886-91e4-bca57ab39e94" />
   <Project Path="Move_Semantics/Move_Semantics.vcxproj" Id="72bb50de-e484-4333-9a4f-739e4a161520" />
   <Project Path="OOP/OOP.vcxproj" Id="3af3fbd5-7c43-4214-a0d9-c7d44eeb7b10" />
   <Project Path="OOP_01/OOP_01.vcxproj" Id="6527b43b-1c4f-4b49-a587-31435b1fb0fb" />
