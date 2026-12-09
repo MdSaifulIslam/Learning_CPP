@@ -15,7 +15,7 @@ import <iostream>;
 
 namespace Maths
 {
-	export int square(int x)
+	export int squareM(int x)
 	{
 		LOG;
 		return x * x;
