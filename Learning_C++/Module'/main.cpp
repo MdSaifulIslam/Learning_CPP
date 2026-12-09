@@ -18,5 +18,7 @@ int main() {
 	cout << format("{:<10}= {}\n", "CircleArea(3)", CircleArea(3.7));
 	cout << format("{:<10}= {}\n", "sub(3)", sub(3, 7));
 
+	privateMessage();
+
 	return 0;
 }
