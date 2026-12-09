@@ -1,6 +1,4 @@
 module;
-#include <iostream>
-#include <string>
 
 using namespace std;
 
@@ -12,6 +10,8 @@ using namespace std;
 #endif // LOGGING_ON
 
 export module util;
+import <string>;
+import <iostream>;
 
 namespace Maths
 {

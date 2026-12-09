@@ -1,7 +1,7 @@
+import util;
+
 #include <iostream>
 #include <format>
-
-import util;
 
 using namespace std;
 using namespace Maths;
